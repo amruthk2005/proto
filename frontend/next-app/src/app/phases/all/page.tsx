@@ -89,7 +89,7 @@ function PhasesContent() {
             const getP3Array = (data: any) => {
                 if (!data) return null;
                 const state = data?.state || data;
-                const risks = state?.risks || state;
+                const risks = state?.analysis || state?.swot || state?.risks || state;
                 if (Array.isArray(risks)) return risks;
                 return [risks];
             };
@@ -330,22 +330,29 @@ function PhasesContent() {
                     idx={2}
                 >
                     {p3Data ? (
-                        <div className="space-y-6">
-                            <div className="grid grid-cols-[240px_1fr_1fr] text-[10px] font-bold uppercase tracking-widest text-zinc-400 border-b border-zinc-100 pb-4">
-                                <div>Risk Factor</div>
-                                <div>Cause</div>
-                                <div>Mitigation</div>
-                            </div>
-                            {p3Data.map((item: any, i: number) => (
-                                <div key={i} className="grid grid-cols-[240px_1fr_1fr] gap-8 py-2">
-                                    <div className="font-bold text-zinc-800 flex items-start gap-3">
-                                        <ShieldAlert className="h-4 w-4 text-rose-500 mt-1" />
-                                        {item.risk_category || `Risk ${i + 1}`}
-                                    </div>
-                                    <div className="text-sm text-zinc-500 leading-relaxed">{item.cause}</div>
-                                    <div className="text-sm text-zinc-600 italic leading-relaxed">{item.trade_off}</div>
+                        <div className="space-y-6 overflow-x-auto">
+                            <div className="min-w-[1000px]">
+                                <div className="grid grid-cols-[140px_160px_1fr_1fr_1fr_1fr] text-[10px] font-bold uppercase tracking-widest text-zinc-400 border-b border-zinc-100 pb-4 mb-4 px-2">
+                                    <div>Function</div>
+                                    <div>Alternative</div>
+                                    <div>Strength</div>
+                                    <div>Weakness</div>
+                                    <div>Opportunity</div>
+                                    <div>Threat</div>
                                 </div>
-                            ))}
+                                <div className="space-y-4">
+                                    {p3Data.map((item: any, i: number) => (
+                                        <div key={i} className="grid grid-cols-[140px_160px_1fr_1fr_1fr_1fr] gap-4 py-4 border-b border-zinc-50 last:border-0 hover:bg-zinc-50/50 transition-colors rounded-xl px-2">
+                                            <div className="text-sm font-bold text-zinc-900 pr-2">{item.function_name || "-"}</div>
+                                            <div className="text-sm font-bold text-zinc-700 pr-2 italic">{item.solution_name || "-"}</div>
+                                            <div className="text-xs text-zinc-600 leading-relaxed bg-emerald-50/30 p-3 rounded-xl border border-emerald-100/50">{item.strength || "-"}</div>
+                                            <div className="text-xs text-zinc-600 leading-relaxed bg-rose-50/30 p-3 rounded-xl border border-rose-100/50">{item.weakness || "-"}</div>
+                                            <div className="text-xs text-zinc-600 leading-relaxed bg-blue-50/30 p-3 rounded-xl border border-blue-100/50">{item.opportunity || "-"}</div>
+                                            <div className="text-xs text-zinc-600 leading-relaxed bg-amber-50/30 p-3 rounded-xl border border-amber-100/50">{item.threat || "-"}</div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
                     ) : <NoDataPlaceholder onGenerate={() => handleRefreshPhase('risk_analysis')} loading={generating} />}
                 </AccordionSection>
